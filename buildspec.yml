@@ -1,0 +1,16 @@
+
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Starting CodeBuild"
+      - echo "Branch is $CODEBUILD_WEBHOOK_HEAD_REF"
+
+  build:
+    commands:
+      - docker build -t website:$CODEBUILD_RESOLVED_SOURCE_VERSION .
+
+  post_build:
+    commands:
+      - echo "Docker build completed successfully"
